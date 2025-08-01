@@ -1,0 +1,18 @@
+<mat-toolbar color="primary">
+  <span>Task Manager</span>
+  <span class="spacer"></span>
+  <button mat-button color="accent" (click)="createTask()">Create Task</button>
+</mat-toolbar>
+
+<div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <mat-card *ngFor="let task of tasks$ | async" class="p-4 shadow-md">
+    <h3 class="text-xl font-semibold">{{ task.title }}</h3>
+    <p>{{ task.description }}</p>
+    <p class="text-sm text-gray-500">Due: {{ task.dueDate }}</p>
+    <p>Status: {{ task.status }} | Priority: {{ task.priority }}</p>
+    <div class="mt-2 space-x-2">
+      <button mat-button color="primary" (click)="editTask(task)">Edit</button>
+      <button mat-button color="warn" (click)="deleteTask(task.id!)">Delete</button>
+    </div>
+  </mat-card>
+</div>
