@@ -10,7 +10,7 @@
     <p>{{ task.description }}</p>
     <p class="text-sm text-gray-500">Due: {{ task.dueDate }}</p>
     <p>Status: {{ task.status }} | Priority: {{ task.priority }}</p>
-    <div class="mt-2 space-x-2">
+    <div class="mt-2 space-x-2"> 
       <button mat-button color="primary" (click)="editTask(task)">Edit</button>
       <button mat-button color="warn" (click)="deleteTask(task.id!)">Delete</button>
     </div>
